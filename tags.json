@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "gloomz",
+  "kind": "instrument",
+  "style": "polysynth",
+  "family": "Synth",
+  "tags": ["dark", "drone", "ambient", "cinematic", "bass", "texture", "physical-modeling", "polyphonic"],
+  "clap": ["instrument", "synthesizer", "stereo"],
+  "vst3": "Instrument|Synth"
+}

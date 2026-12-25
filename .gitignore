@@ -1,0 +1,26 @@
+build/
+dist/
+skins/
+__pycache__/
+*.pyc
+tools/chassis/print_*.png
+tools/chassis/draft_*.png
+
+release/
+backup*/
+_backup*/
+build*/
+archive/
+*.log
+*.wav
+packs/
+NUL
+nul
+tools/chassis/draft*.png
+docs/demo/
+docs/skin-preview/sdk/
+docs/skin-preview/*Q-Link frames*.png
+# Working notes (not part of the release)
+docs/DESIGN.md
+docs/HANDOFF.md
+docs/handbook-entry.md

@@ -1,0 +1,18 @@
+{
+  "name": "Gloomz",
+  "manufacturer": "GreasyCratez",
+  "author": "GreasyCratez",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "Glmz",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "license": "MIT",
+  "file32": "VST/gloomz-arm32.so",
+  "file64": "VST/gloomz-arm64.so",
+  "url": "https://greasy.wtf",
+  "description": "A heavy, dark four-layer instrument. Forty sources worked out as you play, from tectonic sub to bowed plates, breath, machines and clusters of voices, blended on an eclipse you drag with a finger. A clean sub that survives every effect, one Dread knob from uneasy to terrifying, four macros, a tempo pulse for drum and bass and techno, and a SCARE key. 48 programs."
+}
