@@ -6,7 +6,7 @@ column each parameter is on, and src/gl_params.h for the engine. tools/make_skin
 import json
 import pathlib
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 UID = "Glmz"
 DESCRIPTION = (
     "A heavy, dark four-layer instrument. Forty sources worked out as you play, from tectonic sub to bowed plates, "

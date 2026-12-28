@@ -10,6 +10,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 GreasyCratez
 #pragma once
+#include "gc_memory.h"
 #include "gl_dsp.h"
 #include <vector>
 
@@ -36,10 +37,11 @@ public:
         for (int k = 0; k < 4; k++) { dl_[k] = std::min(kDiff - 1, int(dm[k] * 0.001f * fs)); dl_[k + 4] = std::min(kDiff - 1, int(dm[k] * 1.13f * 0.001f * fs)); }
         clear();
     }
+    void tend(int n) { for (auto& l : line_) l.tend(n); for (auto& d : diff_) d.tend(n); preL_.tend(n); preR_.tend(n); }
     void clear() {
-        for (auto& l : line_) std::fill(l.begin(), l.end(), 0.0f);
-        for (auto& d : diff_) std::fill(d.begin(), d.end(), 0.0f);
-        std::fill(preL_.begin(), preL_.end(), 0.0f); std::fill(preR_.begin(), preR_.end(), 0.0f);
+        for (auto& l : line_) l.clear();
+        for (auto& d : diff_) d.clear();
+        preL_.clear(); preR_.clear();
         for (float& x : lp_) x = 0;
         for (float& x : hpz_) x = 0;
         pos_ = dpos_ = ppos_ = 0; mod_ = 0;
@@ -59,7 +61,7 @@ public:
         ppos_ = (ppos_ + 1) & (kPre - 1);
         for (int k = 0; k < 8; k++) {                                    // two chains of four all-passes
             float& x = k < 4 ? l : rr;
-            float* b = diff_[k].data();
+            gc::Twin<float>& b = diff_[k];
             const float d = b[(dpos_ - dl_[k]) & (kDiff - 1)], v = x + 0.62f * d;
             b[dpos_] = v; x = d - 0.62f * v;
         }
@@ -92,7 +94,7 @@ public:
         outR = (o[1] - o[3] + o[5] - o[7]) * 0.55f;
     }
 private:
-    std::vector<float> line_[N], diff_[8], preL_, preR_;
+    gc::Twin<float> line_[N], diff_[8], preL_, preR_;      // two copies: a preset pick swaps them, it wipes nothing
     float fs_ = 44100, len_[N] = {}, fb_[N] = {}, lp_[N] = {}, hpz_[N] = {}, dampA_ = 0.5f, hpA_ = 0.02f, sizeT_ = 1, preN_ = 1, mod_ = 0;
     int dl_[8] = {}, pos_ = 0, dpos_ = 0, ppos_ = 0;
 };
@@ -112,9 +114,11 @@ public:
         dcR_ = 1.0f - kTau * 6.0f / fs;
         clear();
     }
+    // once a block, before run()
+    void tend(int n) { el_.tend(n); er_.tend(n); sl_.tend(n); sr_.tend(n); abyssRv_.tend(n); hallRv_.tend(n); }
     void clear() {
-        std::fill(el_.begin(), el_.end(), 0.0f); std::fill(er_.begin(), er_.end(), 0.0f);
-        std::fill(sl_.begin(), sl_.end(), 0.0f); std::fill(sr_.begin(), sr_.end(), 0.0f);
+        el_.clear(); er_.clear();
+        sl_.clear(); sr_.clear();
         abyssRv_.clear(); hallRv_.clear();
         std::memset(xo_, 0, sizeof xo_);
         for (auto& v : ap_) for (float& x : v) x = 0;
@@ -292,7 +296,7 @@ private:
         spos_ = (spos_ + 1) & (kShat - 1);
     }
 
-    std::vector<float> el_, er_, sl_, sr_;
+    gc::Twin<float> el_, er_, sl_, sr_;
     Fdn abyssRv_, hallRv_;
     FxSet tgt_;
     float fs_ = 44100, a1_ = 0, a2_ = 0, a3_ = 0, k_ = 1.414f, dcR_ = 0.999f;

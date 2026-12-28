@@ -5,7 +5,7 @@
 Heavy soundscapes and basses for Akai MPC standalone, by GreasyCratez. Four layers of calculated sound under an eclipse you drag with a
 finger, a clean sub that survives every effect, one Dread knob from uneasy to terrifying, and a SCARE key. No samples.
 
-**Status:** version 0.1.0, tested on an MPC Key 61.
+**Status:** version 0.1.1, tested on an MPC Key 61 (MPC OS 3.11.0.12).
 
 ## What it does
 - 40 sources, all calculated: 8 sub, 8 metal, 8 breath, 8 machine, 8 choir and strings.
@@ -53,6 +53,7 @@ All GreasyCratez plugins: [greasy.wtf/cratez](https://greasy.wtf/cratez).
 
 ## Changes
 
+- 0.1.1: switching presets quickly is much lighter on the MPC. A pick no longer clears the long sound memories in one go, and only the knobs that changed are sent to the screen, once you stop on a preset. The sound, the parameters and the presets are the same.
 - 0.1.0: first public release.
 
 ## Licence
